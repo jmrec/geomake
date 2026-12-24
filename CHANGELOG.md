@@ -1,3 +1,16 @@
+## v0.2.0 (2026-12-24)
+
+### Feat
+
+- **skill**: bundle geomake agent skill for library-skills and skills.sh
+- **cli**: add schema, list, and validate commands with JSON output
+- **inspect**: add manifest list_datasets and validate_manifest helpers
+- **schema**: generate JSON Schema for manifest.yml and wrap YAML errors
+
+### Fix
+
+- **cli**: include output path/sources in list and catch unreadable manifests
+
 ## v0.1.0 (2026-11-26)
 
 ### Feat
