@@ -24,7 +24,12 @@ class YamlManifest:
 
     def load(self, path: Path) -> "YamlManifest":
         manifest_path = Path(path)
-        config = yaml.safe_load(manifest_path.read_text()) or {}
+        try:
+            config = yaml.safe_load(manifest_path.read_text())
+        except yaml.YAMLError as exc:
+            raise ManifestError(f"{manifest_path}: invalid YAML: {exc}") from None
+        if config is None:  # an empty or comment-only file means "no datasets"
+            config = {}
         try:
             model = ManifestModel.model_validate(config)
         except ValidationError as exc:
