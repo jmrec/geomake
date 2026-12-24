@@ -17,6 +17,7 @@ The commands your manifest calls must be installed and on your `PATH`.
 Describe your datasets in a `manifest.yml`:
 
 ```yaml
+# yaml-language-server: $schema=https://docs.jmrecondo.com/geomake/schema.json
 datasets:
   country:
     source: data/raw/country.json
@@ -50,6 +51,27 @@ To use a differently named manifest or another output folder:
 ```bash
 geomake build country --manifest geomake.yml --output-dir tiles
 ```
+
+Check a manifest before building anything:
+
+```bash
+geomake list                                 # each dataset's sources, tools, and outputs
+geomake validate --check-sources --check-tools
+geomake schema                               # the JSON Schema for manifest.yml
+```
+
+All three are read-only. `geomake list` and `geomake validate` print JSON with `--json`; `geomake schema` always does.
+
+## Using with AI agents
+
+Geomake ships an Agent Skill, an LLM-friendly copy of the docs, and JSON output from every inspecting command:
+
+```bash
+uvx library-skills            # installs skills bundled in installed packages, geomake included
+npx skills add jmrec/geomake  # installs the copy kept in the repository
+```
+
+Agents can read the docs at <https://docs.jmrecondo.com/geomake/llms.txt> and validate manifests against <https://docs.jmrecondo.com/geomake/schema.json>. See [Using with AI agents](https://docs.jmrecondo.com/geomake/agents/) for the full workflow.
 
 ## Documentation
 

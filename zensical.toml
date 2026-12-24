@@ -1,7 +1,7 @@
 [project]
 site_url = "https://docs.jmrecondo.com/geomake/"
 site_name = "Geomake"
-site_description = "A utility project for manipulation and conversion of GeoJSON into PMTiles and MapLibre Tiles (MLT)"
+site_description = "Build geospatial datasets from a manifest of cached, ordered CLI steps."
 site_author = "Juan Miguel Recondo"
 
 # copyright = "Copyright &copy; 2026 Your name"
@@ -15,6 +15,7 @@ nav = [
   { "About" = "about.md" },
   { "Manifest Schema" = "schema.md" },
   { "Diagrams" = "diagrams.md" },
+  { "Using with AI agents" = "agents.md" },
   # { "Martin Tile Server" = "martin.md" },
 ]
 
@@ -104,7 +105,7 @@ minify_html = true
 minify_css = true
 
 [project.plugins.llmstxt]
-markdown_description = "Utilities for converting Philippine administrative boundary GeoJSON into PMTiles and MapLibre Tiles (MLT), plus a Martin tile server setup."
+markdown_description = "Build geospatial datasets — GeoJSON, Shapefiles, GeoParquet, PMTiles, and MapLibre Tiles (MLT) — from a manifest of cached, ordered CLI steps run through tools such as mapshaper, tippecanoe, tile-join, duckdb, and mlt."
 
 [project.plugins.llmstxt.sections]
 "Documentation" = [
@@ -112,6 +113,7 @@ markdown_description = "Utilities for converting Philippine administrative bound
   { "about.md" = "Why Geomake exists and why not a Justfile" },
   { "schema.md" = "manifest.yml schema and dataset processing steps" },
   { "diagrams.md" = "Build sequence and pipeline diagrams" },
+  { "agents.md" = "Installing the Geomake agent skill, llms.txt, JSON Schema, and agent CLI workflow" },
 ]
 
 [project.markdown_extensions]

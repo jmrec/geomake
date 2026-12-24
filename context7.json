@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Geomake",
+  "description": "Python library and CLI for building geospatial datasets (GeoJSON, Shapefiles, GeoParquet, PMTiles, MLT) from a manifest.yml of cached, ordered CLI steps.",
+  "folders": ["docs"],
+  "rules": [
+    "Manifest keys are strict (extra=\"forbid\"): the top level allows only `datasets`; a dataset allows `source`, `steps`, and `attribution`; a step allows `run`, `out`, and `id`.",
+    "Every step's `run` command must write its output file through `{out}`.",
+    "The first step may not use `{in}` when the dataset has multiple sources; reference a named source such as `{barangays}` instead.",
+    "`out` is a plain file name with no `/`; the last step must set it, and final `out` names must be unique across datasets.",
+    "Run `geomake validate --check-sources --check-tools --json` before `geomake build`, and build only when it reports `ok: true`."
+  ]
+}
