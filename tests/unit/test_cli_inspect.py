@@ -50,7 +50,8 @@ def test_cli_list_json_and_human(tmp_path: Path) -> None:
     human_res = runner.invoke(app, ["list", "-m", str(manifest)])
     assert human_res.exit_code == 0, human_res.output
     assert "alpha" in human_res.output
-    assert "alpha.geojson" in human_res.output
+    assert str(tmp_path / "sub" / "data" / "processed" / "alpha.geojson") in human_res.output
+    assert str(tmp_path / "sub" / "raw" / "a.geojson") in human_res.output
 
 
 def test_cli_list_error_returns_json_when_requested(tmp_path: Path) -> None:
@@ -118,3 +119,23 @@ def test_cli_validate_human_output_on_malformed_yaml(tmp_path: Path) -> None:
 
     assert res.exit_code == 1
     assert "invalid YAML" in res.output
+
+
+def test_cli_list_and_validate_handle_directory_and_non_utf8_in_json(
+    tmp_path: Path,
+) -> None:
+    bad_bytes = tmp_path / "bad.yml"
+    bad_bytes.write_bytes(b"\xff\xfe\x00")
+
+    for target in (tmp_path, bad_bytes):
+        list_res = runner.invoke(app, ["list", "-m", str(target), "--json"])
+        assert list_res.exit_code == 1
+        list_payload = json.loads(list_res.output)
+        assert list_payload["ok"] is False
+        assert list_payload["error"]
+
+        val_res = runner.invoke(app, ["validate", "-m", str(target), "--json"])
+        assert val_res.exit_code == 1
+        val_payload = json.loads(val_res.output)
+        assert val_payload["ok"] is False
+        assert val_payload["errors"][0]["kind"] == "manifest"

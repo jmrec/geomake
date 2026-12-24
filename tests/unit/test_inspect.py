@@ -1,6 +1,5 @@
 """Unit tests for read-only manifest inspection and validation."""
 
-import os
 from pathlib import Path
 
 import pytest
@@ -183,9 +182,14 @@ def test_validate_manifest_check_tools_handles_explicit_paths_and_non_executable
     non_exec.write_text("plain file")
     non_exec.chmod(0o644)
 
-    monkeypatch.setattr("shutil.which", lambda cmd: "/usr/bin/fake" if cmd == "onpath" else (
-        cmd if os.path.isfile(cmd) and os.access(cmd, os.X_OK) else None
-    ))
+    path_dir = tmp_path / "path_bin"
+    path_dir.mkdir()
+    onpath = path_dir / "onpath"
+    onpath.write_text("#!/bin/sh\nexit 0\n")
+    onpath.chmod(0o755)
+
+    monkeypatch.setenv("PATH", str(path_dir))
+    monkeypatch.chdir(tmp_path)
 
     manifest = write_manifest(
         tmp_path / "manifest.yml",
@@ -194,6 +198,7 @@ def test_validate_manifest_check_tools_handles_explicit_paths_and_non_executable
                 "source": "a.json",
                 "steps": [
                     {"run": f"{exec_tool} {{in}} -o {{out}}"},
+                    {"run": "./bin/mytool {in} -o {out}"},
                     {"run": "onpath {in} -o {out}", "out": "ok.pmtiles"},
                 ],
             },
@@ -214,3 +219,17 @@ def test_validate_manifest_check_tools_handles_explicit_paths_and_non_executable
         ("bad_ds", 1, "missing_tool"),
         ("bad_ds", 2, "missing_tool"),
     ]
+
+
+def test_validate_manifest_directory_and_non_utf8_report_manifest_error(
+    tmp_path: Path,
+) -> None:
+    bad_bytes = tmp_path / "bad.yml"
+    bad_bytes.write_bytes(b"\xff\xfe\x00")
+
+    for target in (tmp_path, bad_bytes):
+        report = validate_manifest(manifest=target)
+        assert report.ok is False
+        assert report.datasets == ()
+        assert len(report.errors) == 1
+        assert report.errors[0].kind == "manifest"

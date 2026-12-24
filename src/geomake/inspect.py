@@ -115,7 +115,7 @@ def validate_manifest(
     manifest_path = Path(manifest)
     try:
         loaded = YamlManifest().load(manifest_path)
-    except (FileNotFoundError, ManifestError) as exc:
+    except (OSError, UnicodeDecodeError, ManifestError) as exc:
         return ValidationReport(
             manifest=manifest_path,
             datasets=(),

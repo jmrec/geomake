@@ -123,7 +123,7 @@ def list_cmd(
     resolved_output_dir = output_dir or manifest.parent / "data" / "processed"
     try:
         summaries = list_datasets(manifest, output_dir=output_dir)
-    except (FileNotFoundError, ManifestError) as exc:
+    except (OSError, UnicodeDecodeError, ManifestError) as exc:
         if json_output:
             typer.echo(
                 json.dumps(
@@ -151,9 +151,15 @@ def list_cmd(
         typer.echo(f"No datasets declared in {manifest}.")
         return
     for summary in summaries:
+        sources = ", ".join(
+            str(path)
+            if key == "source" and len(summary.sources) == 1
+            else f"{key}={path}"
+            for key, path in summary.sources.items()
+        )
         typer.echo(
-            f"{summary.name}: {summary.out} ({summary.steps} step(s), "
-            f"tools: {', '.join(summary.tools)})"
+            f"{summary.name}: {summary.output_path} ({summary.steps} step(s), "
+            f"tools: {', '.join(summary.tools)}, sources: {sources})"
         )
 
 
