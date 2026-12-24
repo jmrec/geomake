@@ -1,6 +1,6 @@
 ---
 icon: lucide/workflow
-description: "Sequence diagram of the build pipeline that turns boundary GeoJSON into PMTiles and MapLibre Tiles."
+description: "Sequence diagram of the cached step-by-step geospatial build pipeline."
 ---
 
 ## Build sequence

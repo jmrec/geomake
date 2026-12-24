@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "DatasetModel": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "default": "",
+          "description": "Credit line recorded with the dataset.",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minProperties": 1,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "in",
+                    "out"
+                  ]
+                },
+                "pattern": "^[A-Za-z_]\\w*$"
+              },
+              "type": "object"
+            }
+          ],
+          "description": "Path to the input file, or a mapping of identifier to path when the dataset has several inputs; relative paths start at the manifest's folder.",
+          "title": "Source"
+        },
+        "steps": {
+          "description": "Ordered commands; the last one writes the final output.",
+          "items": {
+            "$ref": "#/$defs/StepModel"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "steps"
+      ],
+      "title": "DatasetModel",
+      "type": "object"
+    },
+    "StepModel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "not": {
+                "enum": [
+                  "in",
+                  "out"
+                ]
+              },
+              "pattern": "^[A-Za-z_]\\w*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name later steps use to read this step's output in place of `{in}`; a plain identifier that is not 'in' or 'out'.",
+          "title": "Id"
+        },
+        "out": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^/]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "File name this step writes through `{out}`; a plain name with no directory part, and required on the last step.",
+          "title": "Out"
+        },
+        "run": {
+          "description": "Shell command for this step; `{in}` is the previous step's output (the source on the first step), `{out}` this step's output path, and `{name}` a named source or an earlier step's id.",
+          "minLength": 1,
+          "title": "Run",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run"
+      ],
+      "title": "StepModel",
+      "type": "object"
+    }
+  },
+  "$id": "https://docs.jmrecondo.com/geomake/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Manifest declaring geospatial datasets, their sources, and ordered cached CLI steps.",
+  "properties": {
+    "datasets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DatasetModel"
+      },
+      "description": "Datasets to build, keyed by name.",
+      "title": "Datasets",
+      "type": "object"
+    }
+  },
+  "title": "Geomake Manifest",
+  "type": "object"
+}

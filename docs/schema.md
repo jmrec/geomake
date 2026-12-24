@@ -58,3 +58,13 @@ Steps that don't depend on each other form branches. A step that reads several n
 ```
 
 A step reruns when one of its inputs changes, its command text changes, or its tool's version (`<tool> --version`) changes. Steps that depend on it rerun only if its output changes. Two datasets can't write the same final `out` file.
+
+## JSON Schema & validation
+
+The manifest schema is published at <https://docs.jmrecondo.com/geomake/schema.json>. Put this on line 1 of your manifest so your editor checks it as you type:
+
+```yaml
+# yaml-language-server: $schema=https://docs.jmrecondo.com/geomake/schema.json
+```
+
+`geomake schema` prints the same schema, always current, and `geomake validate --check-sources --check-tools` reports unknown keys, missing sources, missing tools, and misspelled dataset names before anything runs. Add `--json` for machine-readable output.

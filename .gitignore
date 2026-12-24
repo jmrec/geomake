@@ -15,3 +15,7 @@ site
 **/__pycache__/
 .pytest_cache
 *.pyc
+
+# Contributor-local agent skills (e.g. library-skills symlinks). Anchored to
+# the repo root so the shipped skill in src/geomake/.agents/skills/ is tracked.
+/.agents/skills/

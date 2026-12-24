@@ -1,6 +1,6 @@
 ---
 icon: lucide/rocket
-description: "Install the library and build PMTiles and MapLibre Tiles (MLT) from Philippine administrative boundary GeoJSON, from Python or the command line."
+description: "Install the library and build geospatial datasets — GeoJSON, Shapefiles, GeoParquet, PMTiles, or MapLibre Tiles (MLT) — from Python or the command line."
 ---
 
 # Get started
@@ -80,6 +80,16 @@ Errors are raised as `ManifestError`, `ToolError`, or `StepError`, and as `FileN
 geomake build <dataset>
 geomake build <dataset> <another-dataset>
 ```
+
+Inspect a manifest before building:
+
+```bash
+geomake list                                # each dataset's sources, tools, and outputs
+geomake validate --check-sources --check-tools
+geomake schema                              # the JSON Schema for manifest.yml
+```
+
+`geomake list` and `geomake validate` also take `--manifest`, and print JSON with `--json`; `geomake schema` always prints JSON. All three are read-only, so agents can run them freely — see [Using with AI agents](agents.md).
 
 ### Manifest location
 
