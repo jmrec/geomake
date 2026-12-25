@@ -3,6 +3,7 @@
 .venv
 
 /data/
+/manifest.yml
 misc/
 
 .ruff_cache
