@@ -1,4 +1,45 @@
+# yaml-language-server: $schema=https://docs.jmrecondo.com/geomake/schema.json
+
 datasets:
+  demo:
+    source: data/raw/phl_admin4.geojson
+
+    steps:
+      - run: >
+          mapshaper-xl -i {in}
+          -clean allow-overlaps
+          -simplify interval=10 keep-shapes
+          -filter-fields adm4_pcode,adm4_name,adm3_pcode,adm3_name,adm2_pcode,adm2_name,adm1_pcode,adm1_name
+          -o {out} format=geojson precision=0.000001
+        out: phl_admin4_simplified.geojson
+
+  demo_parquet:
+    source: data/processed/phl_admin4_simplified.geojson
+
+    steps:
+      - run: >
+          duckdb -c "INSTALL spatial; LOAD spatial;
+          COPY (
+            SELECT adm4_pcode, adm4_name, adm3_pcode, adm3_name,
+                   adm2_pcode, adm2_name, adm1_pcode, adm1_name, geom
+            FROM ST_Read('{in}')
+            ORDER BY adm4_pcode
+          ) TO '{out}' (FORMAT parquet, COMPRESSION zstd)"
+        out: phl_admin4_simplified.parquet
+
+  demo_pmtiles:
+    source: data/processed/phl_admin4_simplified.geojson
+
+    steps:
+      - run: >
+          tippecanoe -o {out} -f
+          --layer=barangays -Z6 -z12
+          --simplify-only-low-zooms
+          --detect-shared-borders
+          --drop-densest-as-needed
+          {in}
+        out: phl_admin4_simplified.pmtiles
+
   boundaries:
     source:
       country: data/raw/Country/PH_Adm0_Country.shp
