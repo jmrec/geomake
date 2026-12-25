@@ -40,33 +40,6 @@ datasets:
           {in}
         out: phl_admin4_simplified.pmtiles
 
-  beneco:
-    source:
-      primary_lines: data/raw/beneco/primary_lines.geojson
-      substations: data/raw/beneco/substations_beneco.geojson
-
-    steps:
-      - id: primary_lines_tiles
-        run: >
-          tippecanoe -o {out} -f -P
-          --layer=primary_lines -Z8 -z15
-          --drop-densest-as-needed
-          {primary_lines}
-        out: beneco_primary_lines.pmtiles
-
-      - id: substations_tiles
-        run: >
-          tippecanoe -o {out} -f
-          --layer=substations -Z8 -z15
-          -r1 --no-feature-limit --no-tile-size-limit
-          {substations}
-        out: beneco_substations.pmtiles
-
-      - run: >
-          tile-join -o {out} -f -pk
-          {primary_lines_tiles} {substations_tiles}
-        out: combined.pmtiles
-
   boundaries:
     source:
       country: data/raw/Country/PH_Adm0_Country.shp
