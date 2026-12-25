@@ -1,3 +1,9 @@
+## v0.3.0 (2026-12-25)
+
+### Feat
+
+- **manifest**: add demo_pmtiles dataset for barangay boundaries
+
 ## v0.2.0 (2026-12-24)
 
 ### Feat
